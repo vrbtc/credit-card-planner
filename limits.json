@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T09:59:50+08:00",
+  "updated_at": "2026-12-02T11:53:10+08:00",
   "source": "RBANK sms ingest auto push",
   "cards": [
     {
@@ -69,9 +69,9 @@
     {
       "bank": "交通银行",
       "last4": "8940",
-      "available_limit": 19658.11,
+      "available_limit": 19648.91,
       "total_limit": 58000,
-      "event_ts": "2026-12-02T01:05:47+08:00",
+      "event_ts": "2026-12-02T11:53:10+08:00",
       "source": "sms"
     },
     {
