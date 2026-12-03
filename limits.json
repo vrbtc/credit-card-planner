@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T19:57:04+08:00",
+  "updated_at": "2026-12-03T22:07:48+08:00",
   "source": "RBANK sms ingest auto push",
   "cards": [
     {
@@ -77,9 +77,9 @@
     {
       "bank": "建设银行",
       "last4": "9981",
-      "available_limit": 27517.39,
+      "available_limit": 27563.03,
       "total_limit": 80000,
-      "event_ts": "2026-12-03T19:57:04+08:00",
+      "event_ts": "2026-12-03T22:07:48+08:00",
       "source": "sms"
     },
     {
