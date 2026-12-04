@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T12:07:32+08:00",
+  "updated_at": "2026-12-04T12:45:00+08:00",
   "source": "RBANK sms ingest auto push",
   "cards": [
     {
@@ -87,7 +87,7 @@
       "last4": "2821",
       "available_limit": 25874.0,
       "total_limit": 54000,
-      "event_ts": "2026-11-25T10:00:00+08:00",
+      "event_ts": "2026-11-28T18:19:45+08:00",
       "source": "manual"
     }
   ],
@@ -219,18 +219,8 @@
       "available_limit": 25874.0,
       "total_limit": 54000,
       "share_with": false,
-      "event_ts": "2026-11-25T10:00:00+08:00",
-      "source": "manual"
-    },
-    {
-      "key": "民生银行|",
-      "bank": "民生银行",
-      "last4": "",
-      "available_limit": null,
-      "total_limit": null,
-      "share_with": false,
       "event_ts": "2026-11-28T18:19:45+08:00",
-      "source": "sms"
+      "source": "manual"
     }
   ]
 }
