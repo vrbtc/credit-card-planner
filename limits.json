@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T14:39:20+08:00",
+  "updated_at": "2026-12-04T16:03:01+08:00",
   "source": "RBANK sms ingest auto push",
   "cards": [
     {
@@ -77,9 +77,9 @@
     {
       "bank": "建设银行",
       "last4": "9981",
-      "available_limit": 27563.03,
+      "available_limit": 27540.4,
       "total_limit": 80000,
-      "event_ts": "2026-12-03T22:07:48+08:00",
+      "event_ts": "2026-12-04T16:03:01+08:00",
       "source": "sms"
     },
     {
@@ -206,10 +206,10 @@
       "key": "建设银行|9981",
       "bank": "建设银行",
       "last4": "9981",
-      "available_limit": 27563.03,
+      "available_limit": 27540.4,
       "total_limit": 80000,
       "share_with": false,
-      "event_ts": "2026-12-03T22:07:48+08:00",
+      "event_ts": "2026-12-04T16:03:01+08:00",
       "source": "sms"
     },
     {
