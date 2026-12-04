@@ -418,22 +418,32 @@ tr.best { background: rgba(74,222,128,.07); }
   /** 按尾号（优先）→ 银行名匹配可用额度记录 */
   function limitFor(card) {
     if (!limitsDoc || !limitsDoc.cards) return null;
+    const list = limitsDoc.cards.filter(function (x) { return !x.share_with; });
     const l4 = (card.last4 || "").trim();
     if (l4) {
-      const hit = limitsDoc.cards.find(function (x) { return (x.last4 || "") === l4; });
+      const hit = list.find(function (x) { return (x.last4 || "") === l4; });
       if (hit) return hit;
     }
-    return limitsDoc.cards.find(function (x) { return bankMatch(x.bank, card.name); }) || null;
+    return list.find(function (x) { return bankMatch(x.bank, card.name); }) || null;
   }
 
   async function loadLimits() {
+    // 主数据源：Cloudflare Worker（手动/短信更新即时生效）；GitHub limits.json 兜底
     try {
-      const resp = await fetch("./limits.json", { cache: "no-store" });
+      const resp = await fetch("https://limits.320212.xyz/api/limits", { cache: "no-store" });
       if (!resp.ok) throw new Error("HTTP " + resp.status);
-      limitsDoc = await resp.json();
+      const doc = await resp.json();
+      if (doc && doc.cards && doc.cards.length) { limitsDoc = doc; return; }
+      throw new Error("empty");
     } catch (e) {
-      console.warn("limits.json load failed", e);
-      limitsDoc = null;
+      try {
+        const resp = await fetch("./limits.json", { cache: "no-store" });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        limitsDoc = await resp.json();
+      } catch (e2) {
+        console.warn("limits load failed", e2);
+        limitsDoc = null;
+      }
     }
   }
 
@@ -445,11 +455,18 @@ tr.best { background: rgba(74,222,128,.07); }
       hint.textContent = "";
       return;
     }
-    const sorted = limitsDoc.cards.slice().sort(function (a, b) {
+    // 附卡（share_with）与主卡共享额度，展示侧排除避免重复计算
+    const list = limitsDoc.cards.filter(function (x) { return !x.share_with && x.available_limit != null; });
+    if (!list.length) {
+      wrap.innerHTML = '<div class="lc-empty">暂无可用额度数据</div>';
+      hint.textContent = "";
+      return;
+    }
+    const sorted = list.slice().sort(function (a, b) {
       return (b.available_limit || 0) - (a.available_limit || 0);
     });
-    const totalAvail = limitsDoc.cards.reduce(function (s, x) { return s + Number(x.available_limit || 0); }, 0);
-    const totalLimit = limitsDoc.cards.reduce(function (s, x) { return s + Number(x.total_limit || 0); }, 0);
+    const totalAvail = list.reduce(function (s, x) { return s + Number(x.available_limit || 0); }, 0);
+    const totalLimit = list.reduce(function (s, x) { return s + Number(x.total_limit || 0); }, 0);
     hint.textContent = "更新 " + fmtStamp(limitsDoc.updated_at) +
       " · 合计可用 " + fmtMoney0(totalAvail) +
       (totalLimit > 0 ? " / 总 " + fmtMoney0(totalLimit) + " · 已用 " + ((1 - totalAvail / totalLimit) * 100).toFixed(1) + "%" : "");
