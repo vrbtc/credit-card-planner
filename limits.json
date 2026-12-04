@@ -90,5 +90,147 @@
       "event_ts": "2026-11-25T10:00:00+08:00",
       "source": "manual"
     }
+  ],
+  "all_cards": [
+    {
+      "key": "工商银行|9889",
+      "bank": "工商银行",
+      "last4": "9889",
+      "available_limit": null,
+      "total_limit": 80000,
+      "share_with": false,
+      "event_ts": null,
+      "source": null
+    },
+    {
+      "key": "浦发银行|8182",
+      "bank": "浦发银行",
+      "last4": "8182",
+      "available_limit": null,
+      "total_limit": 88000,
+      "share_with": false,
+      "event_ts": null,
+      "source": null
+    },
+    {
+      "key": "邮储银行|6983",
+      "bank": "邮储银行",
+      "last4": "6983",
+      "available_limit": null,
+      "total_limit": 50000,
+      "share_with": false,
+      "event_ts": null,
+      "source": null
+    },
+    {
+      "key": "兴业银行|1561",
+      "bank": "兴业银行",
+      "last4": "1561",
+      "available_limit": null,
+      "total_limit": 75700,
+      "share_with": false,
+      "event_ts": null,
+      "source": null
+    },
+    {
+      "key": "光大银行|8685",
+      "bank": "光大银行",
+      "last4": "8685",
+      "available_limit": null,
+      "total_limit": 96000,
+      "share_with": false,
+      "event_ts": null,
+      "source": null
+    },
+    {
+      "key": "平安银行|9918",
+      "bank": "平安银行",
+      "last4": "9918",
+      "available_limit": null,
+      "total_limit": 10000,
+      "share_with": false,
+      "event_ts": null,
+      "source": null
+    },
+    {
+      "key": "广发银行|8948",
+      "bank": "广发银行",
+      "last4": "8948",
+      "available_limit": null,
+      "total_limit": 50000,
+      "share_with": false,
+      "event_ts": null,
+      "source": null
+    },
+    {
+      "key": "招商银行|6478",
+      "bank": "招商银行",
+      "last4": "6478",
+      "available_limit": null,
+      "total_limit": 45000,
+      "share_with": false,
+      "event_ts": null,
+      "source": null
+    },
+    {
+      "key": "交通银行|8940",
+      "bank": "交通银行",
+      "last4": "8940",
+      "available_limit": null,
+      "total_limit": 58000,
+      "share_with": false,
+      "event_ts": null,
+      "source": null
+    },
+    {
+      "key": "交通银行|8437",
+      "bank": "交通银行",
+      "last4": "8437",
+      "available_limit": null,
+      "total_limit": 0,
+      "share_with": true,
+      "event_ts": null,
+      "source": "shared"
+    },
+    {
+      "key": "建设银行|2504",
+      "bank": "建设银行",
+      "last4": "2504",
+      "available_limit": null,
+      "total_limit": null,
+      "share_with": false,
+      "event_ts": null,
+      "source": null
+    },
+    {
+      "key": "建设银行|9981",
+      "bank": "建设银行",
+      "last4": "9981",
+      "available_limit": null,
+      "total_limit": 80000,
+      "share_with": false,
+      "event_ts": null,
+      "source": null
+    },
+    {
+      "key": "民生银行|2821",
+      "bank": "民生银行",
+      "last4": "2821",
+      "available_limit": null,
+      "total_limit": 54000,
+      "share_with": false,
+      "event_ts": null,
+      "source": null
+    },
+    {
+      "key": "民生银行|",
+      "bank": "民生银行",
+      "last4": "",
+      "available_limit": null,
+      "total_limit": null,
+      "share_with": false,
+      "event_ts": null,
+      "source": null
+    }
   ]
 }
