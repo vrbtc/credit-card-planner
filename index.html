@@ -45,6 +45,7 @@ body {
   background: linear-gradient(135deg, var(--blue), var(--purple));
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
+.header h1 .title-icon { -webkit-text-fill-color: initial; }
 .header .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
 .header .meta { color: #64748b; font-size: 12px; margin-top: 4px; }
 .bill-status {
@@ -278,7 +279,7 @@ tr.best { background: rgba(74,222,128,.07); }
 <div class="container">
   <a class="nav-link" href="https://vrbtc.github.io/bank-bill-extractor/" title="打开账单仪表盘">🏦 账单仪表盘 →</a>
   <header class="header">
-    <h1>💰 现金流日历 · 刷卡规划</h1>
+    <h1><span class="title-icon">💰</span> 现金流日历 · 刷卡规划</h1>
     <div class="sub">邮件为准 · 真实金额/额度 · 最长免息 · 出账/还款日历 · YY 标注</div>
     <div class="meta" id="metaLine"></div>
     <div class="bill-status" id="billStatus">账单金额加载中…</div>
