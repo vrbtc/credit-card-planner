@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T13:02:47+08:00",
+  "updated_at": "2026-12-06T17:41:22+08:00",
   "source": "RBANK sms ingest auto push",
   "cards": [
     {
@@ -7,7 +7,7 @@
       "last4": "9889",
       "available_limit": 67328.0,
       "total_limit": 80000,
-      "event_ts": "2026-12-02T15:02:29+08:00",
+      "event_ts": "2026-12-05T13:29:09+08:00",
       "source": "sms"
     },
     {
@@ -31,8 +31,8 @@
       "last4": "1561",
       "available_limit": 18643.0,
       "total_limit": 75700,
-      "event_ts": "2026-11-25T10:00:00+08:00",
-      "source": "manual"
+      "event_ts": "2026-12-05T13:28:45+08:00",
+      "source": "sms"
     },
     {
       "bank": "光大银行",
@@ -71,15 +71,15 @@
       "last4": "8940",
       "available_limit": 19641.78,
       "total_limit": 58000,
-      "event_ts": "2026-12-05T11:30:50+08:00",
+      "event_ts": "2026-12-05T13:29:11+08:00",
       "source": "sms"
     },
     {
       "bank": "建设银行",
       "last4": "9981",
-      "available_limit": 27540.4,
+      "available_limit": 27369.42,
       "total_limit": 80000,
-      "event_ts": "2026-12-04T16:03:01+08:00",
+      "event_ts": "2026-12-06T14:09:37+08:00",
       "source": "sms"
     },
     {
@@ -87,8 +87,8 @@
       "last4": "2821",
       "available_limit": 25874.0,
       "total_limit": 54000,
-      "event_ts": "2026-11-25T10:00:00+08:00",
-      "source": "manual"
+      "event_ts": "2026-12-05T13:28:50+08:00",
+      "source": "sms"
     }
   ],
   "all_cards": [
@@ -99,7 +99,7 @@
       "available_limit": 67328.0,
       "total_limit": 80000,
       "share_with": false,
-      "event_ts": "2026-12-02T15:02:29+08:00",
+      "event_ts": "2026-12-05T13:29:09+08:00",
       "source": "sms"
     },
     {
@@ -129,8 +129,8 @@
       "available_limit": 18643.0,
       "total_limit": 75700,
       "share_with": false,
-      "event_ts": "2026-11-25T10:00:00+08:00",
-      "source": "manual"
+      "event_ts": "2026-12-05T13:28:45+08:00",
+      "source": "sms"
     },
     {
       "key": "光大银行|8685",
@@ -179,17 +179,17 @@
       "available_limit": 19641.78,
       "total_limit": 58000,
       "share_with": false,
-      "event_ts": "2026-12-05T11:30:50+08:00",
+      "event_ts": "2026-12-05T13:29:11+08:00",
       "source": "sms"
     },
     {
       "key": "交通银行|8437",
       "bank": "交通银行",
       "last4": "8437",
-      "available_limit": 19618.68,
+      "available_limit": 20009.34,
       "total_limit": 0,
       "share_with": true,
-      "event_ts": "2026-12-04T11:00:38+08:00",
+      "event_ts": "2026-12-05T13:28:45+08:00",
       "source": "shared"
     },
     {
@@ -206,10 +206,10 @@
       "key": "建设银行|9981",
       "bank": "建设银行",
       "last4": "9981",
-      "available_limit": 27540.4,
+      "available_limit": 27369.42,
       "total_limit": 80000,
       "share_with": false,
-      "event_ts": "2026-12-04T16:03:01+08:00",
+      "event_ts": "2026-12-06T14:09:37+08:00",
       "source": "sms"
     },
     {
@@ -219,8 +219,8 @@
       "available_limit": 25874.0,
       "total_limit": 54000,
       "share_with": false,
-      "event_ts": "2026-11-25T10:00:00+08:00",
-      "source": "manual"
+      "event_ts": "2026-12-05T13:28:50+08:00",
+      "source": "sms"
     }
   ]
 }
