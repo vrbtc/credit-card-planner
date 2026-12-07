@@ -1,43 +1,7 @@
 {
-  "generated_at": "2026-12-06 20:59:03",
-  "source": "synced from bank-bill-extractor data.json (generated 2026-12-06 20:55:09)",
+  "generated_at": "2026-12-07 11:05:13",
+  "source": "synced from bank-bill-extractor data.json (generated 2026-12-07 09:47:53)",
   "all_bills": [
-    {
-      "bank_name": "广发银行",
-      "source_label": "",
-      "bank": "广发银行",
-      "amount": 45433.73,
-      "due_date": "2026-12-06",
-      "due_day": 6,
-      "statement_date": "2026-11-17",
-      "statement_day": 17,
-      "credit_limit": 50000.0,
-      "subjects": []
-    },
-    {
-      "bank_name": "招商银行",
-      "source_label": "",
-      "bank": "招商银行",
-      "amount": 25089.13,
-      "due_date": "2026-12-06",
-      "due_day": 6,
-      "statement_date": null,
-      "statement_day": null,
-      "credit_limit": null,
-      "subjects": []
-    },
-    {
-      "bank_name": "招商银行",
-      "source_label": "",
-      "bank": "招商银行(分期卡)",
-      "amount": 2787.26,
-      "due_date": "2026-12-06",
-      "due_day": 6,
-      "statement_date": null,
-      "statement_day": null,
-      "credit_limit": null,
-      "subjects": []
-    },
     {
       "bank_name": "平安银行",
       "source_label": "YY",
@@ -135,5 +99,5 @@
       "subjects": []
     }
   ],
-  "total_all": 199692.73
+  "total_all": 126382.61
 }
