@@ -1,31 +1,7 @@
 {
-  "generated_at": "2026-12-07 11:05:13",
-  "source": "synced from bank-bill-extractor data.json (generated 2026-12-07 09:47:53)",
+  "generated_at": "2026-12-07 22:50:55",
+  "source": "synced from bank-bill-extractor data.json (generated 2026-12-07 22:44:04)",
   "all_bills": [
-    {
-      "bank_name": "平安银行",
-      "source_label": "YY",
-      "bank": "平安银行 (YY)",
-      "amount": 3900.66,
-      "due_date": "2026-12-07",
-      "due_day": 7,
-      "statement_date": "2026-08-19",
-      "statement_day": 19,
-      "credit_limit": 6000.0,
-      "subjects": []
-    },
-    {
-      "bank_name": "建设银行",
-      "source_label": "YY",
-      "bank": "建设银行 (YY)",
-      "amount": 239.0,
-      "due_date": "2026-12-07",
-      "due_day": 7,
-      "statement_date": "2026-08-18",
-      "statement_day": 18,
-      "credit_limit": null,
-      "subjects": []
-    },
     {
       "bank_name": "交通银行",
       "source_label": "",
@@ -48,18 +24,6 @@
       "statement_date": "2026-11-26",
       "statement_day": 26,
       "credit_limit": 80000.0,
-      "subjects": []
-    },
-    {
-      "bank_name": "长安银行",
-      "source_label": "YY",
-      "bank": "长安银行 (YY)",
-      "amount": 35.33,
-      "due_date": "2026-12-15",
-      "due_day": 15,
-      "statement_date": "2026-07-20",
-      "statement_day": 20,
-      "credit_limit": null,
       "subjects": []
     },
     {
@@ -97,7 +61,19 @@
       "statement_day": null,
       "credit_limit": null,
       "subjects": []
+    },
+    {
+      "bank_name": "邮储银行",
+      "source_label": "",
+      "bank": "邮储银行",
+      "amount": 35255.38,
+      "due_date": "2026-12-26",
+      "due_day": 26,
+      "statement_date": "2026-11-16",
+      "statement_day": 16,
+      "credit_limit": 125000.0,
+      "subjects": []
     }
   ],
-  "total_all": 126382.61
+  "total_all": 157463.0
 }
