@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T23:10:15+08:00",
+  "updated_at": "2026-12-08T23:18:50+08:00",
   "source": "RBANK sms ingest auto push",
   "cards": [
     {
@@ -69,9 +69,9 @@
     {
       "bank": "交通银行",
       "last4": "8940",
-      "available_limit": 18749.45,
+      "available_limit": 18692.45,
       "total_limit": 58000,
-      "event_ts": "2026-12-08T23:10:15+08:00",
+      "event_ts": "2026-12-08T23:18:50+08:00",
       "source": "sms"
     },
     {
@@ -176,10 +176,10 @@
       "key": "交通银行|8940",
       "bank": "交通银行",
       "last4": "8940",
-      "available_limit": 18749.45,
+      "available_limit": 18692.45,
       "total_limit": 58000,
       "share_with": false,
-      "event_ts": "2026-12-08T23:10:15+08:00",
+      "event_ts": "2026-12-08T23:18:50+08:00",
       "source": "sms"
     },
     {
