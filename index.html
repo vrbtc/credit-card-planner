@@ -208,6 +208,8 @@ tr.best { background: rgba(74,222,128,.07); }
 .lc-avail { font-size: 20px; font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; color: var(--green); }
 .lc-avail.yellow { color: var(--yellow); }
 .lc-avail.red { color: var(--red); }
+.lc-avail.stale { color: var(--amber); font-size: 17px; }
+.limit-card.is-stale { opacity: .78; border-style: dashed; }
 .lc-total { font-size: 11px; color: var(--muted); margin-top: 2px; }
 .usage-bar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.08); margin-top: 8px; overflow: hidden; }
 .usage-bar i { display: block; height: 100%; border-radius: 3px; }
@@ -285,6 +287,39 @@ tr.best { background: rgba(74,222,128,.07); }
     <div class="bill-status" id="billStatus">账单金额加载中…</div>
   </header>
 
+  <section class="section">
+    <div class="section-title">
+      <span class="dot" style="background:var(--green)"></span>各卡免息期 · 待还 · 额度（邮件为准）
+      <span class="hint" id="cardCount"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>卡片</th>
+            <th>可用额度</th>
+            <th>信用额度</th>
+            <th>出账日</th>
+            <th>还款日</th>
+            <th>待还金额</th>
+            <th>本期还款日</th>
+            <th>今日免息</th>
+            <th>理论最长</th>
+          </tr>
+        </thead>
+        <tbody id="cardTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="limitsSection">
+    <div class="section-title">
+      <span class="dot" style="background:var(--green)"></span>可用额度 · 总额度
+      <span class="hint" id="limitsHint"></span>
+    </div>
+    <div class="limits-grid" id="limitsGrid"></div>
+  </section>
+
   <div class="cash-row" id="cashSummary"></div>
 
   <section class="hero" id="hero">
@@ -313,39 +348,6 @@ tr.best { background: rgba(74,222,128,.07); }
         <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
       </div>
       <div class="cal-grid" id="calGrid"></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-title">
-      <span class="dot" style="background:var(--green)"></span>可用额度（短信实时为准）
-      <span class="hint" id="limitsHint"></span>
-    </div>
-    <div class="limits-grid" id="limitsGrid"></div>
-  </section>
-
-  <section class="section">
-    <div class="section-title">
-      <span class="dot" style="background:var(--green)"></span>各卡免息期 · 待还 · 额度（邮件为准）
-      <span class="hint" id="cardCount"></span>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>卡片</th>
-            <th>信用额度</th>
-            <th>可用额度</th>
-            <th>出账日</th>
-            <th>还款日</th>
-            <th>待还金额</th>
-            <th>本期还款日</th>
-            <th>今日免息</th>
-            <th>理论最长</th>
-          </tr>
-        </thead>
-        <tbody id="cardTable"></tbody>
-      </table>
     </div>
   </section>
 
@@ -429,23 +431,48 @@ tr.best { background: rgba(74,222,128,.07); }
   }
 
   async function loadLimits() {
-    // 主数据源：Cloudflare Worker（手动/短信更新即时生效）；GitHub limits.json 兜底
-    try {
-      const resp = await fetch("https://limits.320212.xyz/api/limits", { cache: "no-store" });
-      if (!resp.ok) throw new Error("HTTP " + resp.status);
-      const doc = await resp.json();
-      if (doc && doc.cards && doc.cards.length) { limitsDoc = doc; return; }
-      throw new Error("empty");
-    } catch (e) {
+    // 主数据源：短域名 l.320212.xyz（手动/短信更新即时生效）
+    // 兜底顺序：原 limits.320212.xyz → GitHub limits.json
+    const sources = [
+      "https://l.320212.xyz/api/limits",
+      "https://limits.320212.xyz/api/limits",
+      "./limits.json"
+    ];
+    for (const url of sources) {
       try {
-        const resp = await fetch("./limits.json", { cache: "no-store" });
+        const resp = await fetch(url, { cache: "no-store" });
         if (!resp.ok) throw new Error("HTTP " + resp.status);
-        limitsDoc = await resp.json();
-      } catch (e2) {
-        console.warn("limits load failed", e2);
-        limitsDoc = null;
+        const doc = await resp.json();
+        if (doc && doc.cards && doc.cards.length) { limitsDoc = doc; return; }
+        throw new Error("empty");
+      } catch (e) {
+        // 尝试下一个数据源
       }
     }
+    console.warn("limits load failed: all sources unavailable");
+    limitsDoc = null;
+  }
+
+  /**
+   * 手动额度是否过期：过了账单日就大概率已还款，旧额度不可信。
+   * 规则：source=manual 且 event_ts 早于「最近一个账单日」→ 过期；
+   *       sms / 邮件来源一律视为有效（以短信 / 邮件为准）。
+   */
+  function isStaleManual(x) {
+    if (x.source !== "manual") return false;
+    const ts = parseYMD(x.event_ts);
+    if (!ts) return false;
+    // 按尾号 → 银行名找到该卡的账单日
+    const l4 = (x.last4 || "").trim();
+    let card = l4 ? cards.find(function (c) { return (c.last4 || "") === l4; }) : null;
+    if (!card) card = cards.find(function (c) { return bankMatch(x.bank, c.name); });
+    const sd = card && card.statement_day;
+    if (!sd) return false;
+    const now = new Date();
+    // 最近一个账单日：本月账单日若不晚于今天取本月，否则取上月
+    let lastStmt = dateOn(now.getFullYear(), now.getMonth(), sd);
+    if (lastStmt > now) lastStmt = dateOn(now.getFullYear(), now.getMonth() - 1, sd);
+    return sod(ts) < sod(lastStmt);
   }
 
   function renderLimits() {
@@ -463,33 +490,42 @@ tr.best { background: rgba(74,222,128,.07); }
       hint.textContent = "";
       return;
     }
+    // 过期的手动额度不参与合计，避免用旧数字误导
+    const fresh = list.filter(function (x) { return !isStaleManual(x); });
+    const stale = list.filter(isStaleManual);
     const sorted = list.slice().sort(function (a, b) {
       return (b.available_limit || 0) - (a.available_limit || 0);
     });
-    const totalAvail = list.reduce(function (s, x) { return s + Number(x.available_limit || 0); }, 0);
-    const totalLimit = list.reduce(function (s, x) { return s + Number(x.total_limit || 0); }, 0);
+    const totalAvail = fresh.reduce(function (s, x) { return s + Number(x.available_limit || 0); }, 0);
+    const totalLimit = fresh.reduce(function (s, x) { return s + Number(x.total_limit || 0); }, 0);
     hint.textContent = "更新 " + fmtStamp(limitsDoc.updated_at) +
       " · 合计可用 " + fmtMoney0(totalAvail) +
-      (totalLimit > 0 ? " / 总 " + fmtMoney0(totalLimit) + " · 已用 " + ((1 - totalAvail / totalLimit) * 100).toFixed(1) + "%" : "");
+      (totalLimit > 0 ? " / 总 " + fmtMoney0(totalLimit) + " · 已用 " + ((1 - totalAvail / totalLimit) * 100).toFixed(1) + "%" : "") +
+      (stale.length ? " · " + stale.length + " 张待更新未计入" : "");
 
     wrap.innerHTML = sorted.map(function (x) {
+      const staleCard = isStaleManual(x);
       const avail = Number(x.available_limit || 0);
       const tot = Number(x.total_limit || 0);
-      const usedPct = tot > 0 ? Math.min(100, Math.max(0, (1 - avail / tot) * 100)) : null;
-      const valCls = usedPct == null ? "" : usedPct >= 80 ? " red" : usedPct >= 50 ? " yellow" : "";
+      const usedPct = (!staleCard && tot > 0) ? Math.min(100, Math.max(0, (1 - avail / tot) * 100)) : null;
+      const valCls = staleCard ? " stale" : (usedPct == null ? "" : usedPct >= 80 ? " red" : usedPct >= 50 ? " yellow" : "");
       const barCol = usedPct == null ? "var(--blue)" : usedPct >= 80 ? "var(--red)" : usedPct >= 50 ? "var(--orange)" : "var(--green)";
       const srcLabel = (x.source === "sms" ? "短信更新" :
                         (x.source === "manual" ? "手动更新" : "更新")) +
         (x.event_ts ? " " + fmtStamp(x.event_ts) : "");
-      return '<div class="limit-card">' +
+      return '<div class="limit-card' + (staleCard ? " is-stale" : "") + '">' +
         '<div class="lc-head">' + icoGeneric(x.bank, "#334155") +
           '<div><div class="lc-name">' + esc(x.bank) +
             (x.last4 ? ' <span class="lc-sub">****' + esc(x.last4) + "</span>" : "") + "</div>" +
             '<div class="lc-sub">' + esc(srcLabel) + "</div></div></div>" +
-        '<div class="lc-avail' + valCls + '">' + fmtMoney0(avail) + "</div>" +
-        (tot > 0 ? '<div class="lc-total">总额度 ' + fmtLimit(tot) + " · 已用 " +
-          (usedPct != null ? usedPct.toFixed(1) + "%" : "—") + "</div>" : "") +
-        (usedPct != null ? '<div class="usage-bar"><i style="width:' + usedPct + "%;background:" + barCol + '"></i></div>' : "") +
+        (staleCard
+          ? '<div class="lc-avail stale">？（待更新）</div>' +
+            '<div class="lc-total">已过账单日，额度需重新更新</div>'
+          : '<div class="lc-avail' + valCls + '">' + fmtMoney0(avail) + "</div>" +
+            (tot > 0 ? '<div class="lc-total">总额度 ' + fmtLimit(tot) + " · 已用 " +
+              (usedPct != null ? usedPct.toFixed(1) + "%" : "—") + "</div>" : "") +
+            (usedPct != null ? '<div class="usage-bar"><i style="width:' + usedPct + "%;background:" + barCol + '"></i></div>' : "")
+        ) +
         "</div>";
     }).join("");
   }
@@ -1030,9 +1066,9 @@ tr.best { background: rgba(74,222,128,.07); }
         '<td class="name-cell"><div style="display:flex;align-items:center;gap:8px">' + ico(c, "md") +
           "<div>" + esc(c.name) + yyBadge(c) + (idx === 0 ? '<span class="pill tag">推荐</span>' : "") +
           '<div class="sub">尾号 ' + esc(c.last4 || "—") + "</div></div></div></td>" +
+        '<td class="num">' + availHtml + "</td>" +
         '<td class="num limit-val">' + fmtLimit(lim) +
           (limSrc ? '<div class="sub">' + limSrc + "</div>" : "") + "</td>" +
-        '<td class="num">' + availHtml + "</td>" +
         '<td class="num">每月 ' + c.statement_day + " 日" +
           (stmtSrc ? '<div class="sub">' + stmtSrc + "</div>" : "") + "</td>" +
         '<td class="num">每月 ' + c.due_day + " 日" +
