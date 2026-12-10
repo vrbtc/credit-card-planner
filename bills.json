@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-10 01:42:41",
-  "source": "synced from bank-bill-extractor data.json (generated 2026-12-10 01:40:37)",
+  "generated_at": "2026-12-10 18:13:20",
+  "source": "synced from bank-bill-extractor data.json (generated 2026-12-10 16:45:40)",
   "all_bills": [
     {
       "bank_name": "交通银行",
