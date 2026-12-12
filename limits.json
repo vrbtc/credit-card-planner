@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T11:20:05+08:00",
+  "updated_at": "2026-12-12T12:18:12+08:00",
   "source": "RBANK sms ingest auto push",
   "cards": [
     {
@@ -71,7 +71,7 @@
       "last4": "8940",
       "available_limit": 8747.65,
       "total_limit": 58000,
-      "event_ts": "2026-12-12T11:20:05+08:00",
+      "event_ts": "2026-12-12T12:18:12+08:00",
       "source": "sms"
     },
     {
@@ -187,7 +187,7 @@
       "available_limit": 8747.65,
       "total_limit": 58000,
       "share_with": false,
-      "event_ts": "2026-12-12T11:20:05+08:00",
+      "event_ts": "2026-12-12T12:18:12+08:00",
       "source": "sms"
     },
     {
