@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18 09:16:42",
-  "source": "synced from bank-bill-extractor data.json (generated 2026-12-18 07:27:02)",
+  "generated_at": "2026-12-18 18:23:45",
+  "source": "synced from bank-bill-extractor data.json (generated 2026-12-18 18:21:30)",
   "all_bills": [
     {
       "bank_name": "民生银行",
@@ -109,7 +109,19 @@
       "statement_day": 6,
       "credit_limit": 125000.0,
       "subjects": []
+    },
+    {
+      "bank_name": "广发银行",
+      "source_label": "",
+      "bank": "广发银行",
+      "amount": 26259.52,
+      "due_date": "2027-01-06",
+      "due_day": 6,
+      "statement_date": "2026-12-17",
+      "statement_day": 17,
+      "credit_limit": 50000.0,
+      "subjects": []
     }
   ],
-  "total_all": 180721.7
+  "total_all": 206981.22
 }
