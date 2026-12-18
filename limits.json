@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T14:31:21+08:00",
+  "updated_at": "2026-12-18T08:32:08+08:00",
   "source": "RBANK sms ingest auto push",
   "cards": [
     {
@@ -69,9 +69,9 @@
     {
       "bank": "交通银行",
       "last4": "8940",
-      "available_limit": 33600.17,
+      "available_limit": 33584.17,
       "total_limit": 58000,
-      "event_ts": "2026-12-17T02:39:17+08:00",
+      "event_ts": "2026-12-17T19:55:12+08:00",
       "source": "sms"
     },
     {
@@ -85,9 +85,9 @@
     {
       "bank": "民生银行",
       "last4": "2821",
-      "available_limit": 25874.0,
+      "available_limit": 74876.76,
       "total_limit": 54000,
-      "event_ts": "2026-12-05T13:28:50+08:00",
+      "event_ts": "2026-12-18T08:32:08+08:00",
       "source": "sms"
     },
     {
@@ -192,10 +192,10 @@
       "key": "交通银行|8940",
       "bank": "交通银行",
       "last4": "8940",
-      "available_limit": 33600.17,
+      "available_limit": 33584.17,
       "total_limit": 58000,
       "share_with": false,
-      "event_ts": "2026-12-17T02:39:17+08:00",
+      "event_ts": "2026-12-17T19:55:12+08:00",
       "source": "sms"
     },
     {
@@ -232,10 +232,10 @@
       "key": "民生银行|2821",
       "bank": "民生银行",
       "last4": "2821",
-      "available_limit": 25874.0,
+      "available_limit": 74876.76,
       "total_limit": 54000,
       "share_with": false,
-      "event_ts": "2026-12-05T13:28:50+08:00",
+      "event_ts": "2026-12-18T08:32:08+08:00",
       "source": "sms"
     }
   ]
