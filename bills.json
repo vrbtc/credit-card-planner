@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22 11:05:52",
-  "source": "synced from bank-bill-extractor data.json (generated 2026-12-22 10:00:58)",
+  "generated_at": "2026-12-22 19:07:24",
+  "source": "synced from bank-bill-extractor data.json (generated 2026-12-22 19:01:02)",
   "all_bills": [
     {
       "bank_name": "浦发银行",
@@ -133,7 +133,19 @@
       "statement_day": 18,
       "credit_limit": null,
       "subjects": []
+    },
+    {
+      "bank_name": "交通银行",
+      "source_label": "",
+      "bank": "交通银行",
+      "amount": 24618.79,
+      "due_date": "2027-01-15",
+      "due_day": 15,
+      "statement_date": "2026-11-22",
+      "statement_day": 22,
+      "credit_limit": 58000.0,
+      "subjects": []
     }
   ],
-  "total_all": 187506.04
+  "total_all": 212124.83
 }
