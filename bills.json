@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23 09:59:03",
-  "source": "synced from bank-bill-extractor data.json (generated 2026-12-23 08:14:44)",
+  "generated_at": "2026-12-23 19:15:03",
+  "source": "synced from bank-bill-extractor data.json (generated 2026-12-23 19:12:36)",
   "all_bills": [
     {
       "bank_name": "邮储银行",
