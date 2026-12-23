@@ -1,19 +1,7 @@
 {
-  "generated_at": "2026-12-22 19:07:24",
-  "source": "synced from bank-bill-extractor data.json (generated 2026-12-22 19:01:02)",
+  "generated_at": "2026-12-23 09:59:03",
+  "source": "synced from bank-bill-extractor data.json (generated 2026-12-23 08:14:44)",
   "all_bills": [
-    {
-      "bank_name": "浦发银行",
-      "source_label": "",
-      "bank": "浦发银行",
-      "amount": 28351.84,
-      "due_date": "2026-12-22",
-      "due_day": 22,
-      "statement_date": null,
-      "statement_day": null,
-      "credit_limit": null,
-      "subjects": []
-    },
     {
       "bank_name": "邮储银行",
       "source_label": "",
@@ -147,5 +135,5 @@
       "subjects": []
     }
   ],
-  "total_all": 212124.83
+  "total_all": 183772.99
 }
