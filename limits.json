@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T00:29:18+08:00",
+  "updated_at": "2026-12-23T10:12:10+08:00",
   "source": "RBANK sms ingest auto push",
   "cards": [
     {
@@ -13,9 +13,9 @@
     {
       "bank": "浦发银行",
       "last4": "8182",
-      "available_limit": 45000.0,
+      "available_limit": 67229.0,
       "total_limit": 88000,
-      "event_ts": "2026-12-23T00:29:18+08:00",
+      "event_ts": "2026-11-25T10:00:00+08:00",
       "source": "manual"
     },
     {
@@ -130,10 +130,10 @@
       "key": "浦发银行|8182",
       "bank": "浦发银行",
       "last4": "8182",
-      "available_limit": 45000.0,
+      "available_limit": 67229.0,
       "total_limit": 88000,
       "share_with": false,
-      "event_ts": "2026-12-23T00:29:18+08:00",
+      "event_ts": "2026-11-25T10:00:00+08:00",
       "source": "manual"
     },
     {
