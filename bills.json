@@ -1,19 +1,7 @@
 {
-  "generated_at": "2026-12-27 09:16:02",
-  "source": "synced from bank-bill-extractor data.json (generated 2026-12-27 07:28:34)",
+  "generated_at": "2026-12-27 18:59:08",
+  "source": "synced from bank-bill-extractor data.json (generated 2026-12-27 18:58:39)",
   "all_bills": [
-    {
-      "bank_name": "邮储银行",
-      "source_label": "",
-      "bank": "邮储银行",
-      "amount": 35255.38,
-      "due_date": "2026-12-26",
-      "due_day": 26,
-      "statement_date": "2026-12-06",
-      "statement_day": 6,
-      "credit_limit": 125000.0,
-      "subjects": []
-    },
     {
       "bank_name": "招商银行",
       "source_label": "",
@@ -157,7 +145,19 @@
       "statement_day": 22,
       "credit_limit": 58000.0,
       "subjects": []
+    },
+    {
+      "bank_name": "建设银行",
+      "source_label": "",
+      "bank": "建设银行",
+      "amount": 26354.93,
+      "due_date": "2027-01-15",
+      "due_day": 15,
+      "statement_date": "2026-12-26",
+      "statement_day": 26,
+      "credit_limit": 80000.0,
+      "subjects": []
     }
   ],
-  "total_all": 189393.58
+  "total_all": 180493.13
 }
