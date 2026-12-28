@@ -1,19 +1,7 @@
 {
-  "generated_at": "2026-12-28 09:58:04",
-  "source": "synced from bank-bill-extractor data.json (generated 2026-12-28 07:34:52)",
+  "generated_at": "2026-12-28 20:52:17",
+  "source": "synced from bank-bill-extractor data.json (generated 2026-12-28 20:50:45)",
   "all_bills": [
-    {
-      "bank_name": "招商银行",
-      "source_label": "",
-      "bank": "招商银行(车贷)",
-      "amount": 2833.33,
-      "due_date": "2026-12-28",
-      "due_day": 28,
-      "statement_date": null,
-      "statement_day": null,
-      "credit_limit": null,
-      "subjects": []
-    },
     {
       "bank_name": "兴业银行",
       "source_label": "",
@@ -157,7 +145,19 @@
       "statement_day": 26,
       "credit_limit": 80000.0,
       "subjects": []
+    },
+    {
+      "bank_name": "民生银行",
+      "source_label": "",
+      "bank": "民生银行",
+      "amount": 28223.12,
+      "due_date": "2027-01-16",
+      "due_day": 16,
+      "statement_date": "2026-12-27",
+      "statement_day": 27,
+      "credit_limit": null,
+      "subjects": []
     }
   ],
-  "total_all": 180493.13
+  "total_all": 205882.92
 }
