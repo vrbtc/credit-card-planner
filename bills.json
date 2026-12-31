@@ -1,19 +1,7 @@
 {
-  "generated_at": "2026-12-30 19:37:31",
-  "source": "synced from bank-bill-extractor data.json (generated 2026-12-30 19:36:05)",
+  "generated_at": "2026-12-31 10:16:44",
+  "source": "synced from bank-bill-extractor data.json (generated 2026-12-31 08:56:29)",
   "all_bills": [
-    {
-      "bank_name": "兴业银行",
-      "source_label": "",
-      "bank": "兴业银行",
-      "amount": 20419.02,
-      "due_date": "2026-12-30",
-      "due_day": 30,
-      "statement_date": "2026-12-10",
-      "statement_day": 10,
-      "credit_limit": 75700.0,
-      "subjects": []
-    },
     {
       "bank_name": "光大银行",
       "source_label": "",
@@ -159,5 +147,5 @@
       "subjects": []
     }
   ],
-  "total_all": 205882.92
+  "total_all": 185463.9
 }
