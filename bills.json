@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01 10:30:24",
-  "source": "synced from bank-bill-extractor data.json (generated 2027-01-01 09:17:12)",
+  "generated_at": "2027-01-01 20:17:43",
+  "source": "synced from bank-bill-extractor data.json (generated 2027-01-01 20:13:34)",
   "all_bills": [
     {
       "bank_name": "光大银行",
@@ -12,18 +12,6 @@
       "statement_date": "2026-12-12",
       "statement_day": 12,
       "credit_limit": 96000.0,
-      "subjects": []
-    },
-    {
-      "bank_name": "兴业银行",
-      "source_label": "YY",
-      "bank": "兴业银行 (YY)",
-      "amount": 3956.3,
-      "due_date": "2026-12-31",
-      "due_day": 31,
-      "statement_date": "2026-08-11",
-      "statement_day": 11,
-      "credit_limit": 10200.0,
       "subjects": []
     },
     {
@@ -147,5 +135,5 @@
       "subjects": []
     }
   ],
-  "total_all": 185463.9
+  "total_all": 181507.6
 }
