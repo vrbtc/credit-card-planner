@@ -1,31 +1,7 @@
 {
-  "generated_at": "2027-01-01 20:17:43",
-  "source": "synced from bank-bill-extractor data.json (generated 2027-01-01 20:13:34)",
+  "generated_at": "2027-01-02 10:28:41",
+  "source": "synced from bank-bill-extractor data.json (generated 2027-01-02 09:08:19)",
   "all_bills": [
-    {
-      "bank_name": "光大银行",
-      "source_label": "",
-      "bank": "光大银行",
-      "amount": 41595.5,
-      "due_date": "2026-12-31",
-      "due_day": 31,
-      "statement_date": "2026-12-12",
-      "statement_day": 12,
-      "credit_limit": 96000.0,
-      "subjects": []
-    },
-    {
-      "bank_name": "平安银行",
-      "source_label": "",
-      "bank": "平安银行",
-      "amount": 8022.36,
-      "due_date": "2027-01-01",
-      "due_day": 1,
-      "statement_date": "2026-12-13",
-      "statement_day": 13,
-      "credit_limit": 19000.0,
-      "subjects": []
-    },
     {
       "bank_name": "邮储银行",
       "source_label": "",
@@ -133,7 +109,19 @@
       "statement_day": 27,
       "credit_limit": null,
       "subjects": []
+    },
+    {
+      "bank_name": "工商银行",
+      "source_label": "",
+      "bank": "工商银行",
+      "amount": 39585.37,
+      "due_date": "2027-01-19",
+      "due_day": 19,
+      "statement_date": null,
+      "statement_day": null,
+      "credit_limit": 80000.0,
+      "subjects": []
     }
   ],
-  "total_all": 181507.6
+  "total_all": 171475.11
 }
